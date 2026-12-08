@@ -25,11 +25,11 @@ allow = ["10.20.0.0/24"]
 allow_ports = [443]
 ```
 
-Save this as `config.toml` and set `token_file` to the actual path. Use single quotes for Windows paths. Set `proxy` to `host:port` if needed. The `allow_ports` setting is optional. When omitted, the agent permits all TCP ports in the configured ranges.
+Keep your live configuration, token file, and agent logs outside this checkout. Set `token_file` to the actual path and use single quotes for Windows paths. Set `proxy` to `host:port` if needed. The `allow_ports` setting is optional. When omitted, the agent permits all TCP ports in the configured ranges.
 
 ```sh
-./target/release/traceira-agent check --config ./config.toml
-./target/release/traceira-agent run --config ./config.toml
+./target/release/traceira-agent check --config /path/to/config.toml
+./target/release/traceira-agent run --config /path/to/config.toml
 ```
 
 `check` validates the configuration and tries the gateway once. `run` keeps the link open and reconnects if it drops. The service files and installer templates are available in `install/`.
